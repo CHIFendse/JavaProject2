@@ -4,7 +4,6 @@ import java.sql.*;
 import java.util.Scanner;
 
 public class PostgreSQL1 {
-    final protected static Scanner scanner = new Scanner(System.in);
     protected static String postgreSQLURL = "jdbc:postgresql://localhost:5432/postgres";
     protected static Connection con;
 
@@ -34,6 +33,7 @@ public class PostgreSQL1 {
         }
     }
     public static void createTable1() {
+        Scanner scanner = new Scanner(System.in);
         try {
             con = DriverManager.getConnection(postgreSQLURL, "CHIFendse", "CHIFendse");
             System.out.println("--- СОЗДАНИЕ НОВОЙ ТАБЛИЦЫ ---");
@@ -52,6 +52,7 @@ public class PostgreSQL1 {
         }
     }
     public static void DataWriteDown(String data) {
+        Scanner scanner = new Scanner(System.in);
         System.out.print("Введите имя таблицы для записи: ");
         Object table = scanner.nextLine();
 
@@ -65,7 +66,7 @@ public class PostgreSQL1 {
             stmt1.close();
             con.close();
         } catch (SQLException e) {
-            System.out.println("Ошибка при добавлении данных: " + e.getMessage());
+            System.out.println("Такой таблицы не существует!");
         }
     }
 }

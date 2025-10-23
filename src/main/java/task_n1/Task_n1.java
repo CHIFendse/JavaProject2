@@ -10,9 +10,9 @@ public class Task_n1 {
         try {
             System.out.println("1. Вывести все таблицы из PostgreSQL.");
             System.out.println("2. Создать таблицу в PostgreSQL.");
-            System.out.println("3. Изменить порядок символов строки на обратный");
-            System.out.println("4. Добавить одну строку в другую");
-            System.out.println("5. Сохранить все данные в Excel");
+            System.out.println("3. Изменить порядок символов строки на обратный.");
+            System.out.println("4. Добавить одну строку в другую.");
+            System.out.println("5. Сохранить все данные в Excel.");
 
             int choice = sc.nextInt();
             switch (choice) {

@@ -1,23 +1,25 @@
 package task_n2;
 
 import Base.Excel;
+import task_n3.ShowPostgres;
+import task_n4.ExcelDataWrite;
+
 import java.util.Scanner;
 
 public class Task_n2 {
     public static void start(){
-        Scanner sc1 = new Scanner(System.in);
         Scanner sc = new Scanner(System.in);
         try {
             System.out.println("1. Вывести все таблицы из PostgreSQL.");
             System.out.println("2. Создать таблицу в PostgreSQL.");
-            System.out.println("3. Ввести две матрицы с клавиатуры и каждую из них сохранить в PostgreSQL");
-            System.out.println("4. Перемножить матрицы, сохранить перемноженную матрицу");
-            System.out.println("5. Сохранить все данные в Excel");
+            System.out.println("3. Ввести две матрицы с клавиатуры.");
+            System.out.println("4. Перемножить матрицы.");
+            System.out.println("5. Сохранить все данные в Excel.");
 
             int choice = sc.nextInt();
             switch (choice) {
                 case 1:
-                    PostgreSQL2.showAllTables();
+                   ShowPostgres.showAllTables();
                     start();
                     break;
                 case 2:
@@ -33,13 +35,7 @@ public class Task_n2 {
                     start();
                     break;
                 case 5:
-                    System.out.println("Введите название таблицы:");
-                    String table = sc1.nextLine();
-                    try {
-                        Excel.ExportToExcel(table);
-                    } catch (Exception e) {
-                        System.out.println("Ошибка записи, что-то не так.");
-                    }
+                    task_n2.ExcelDataWrite.Ex();
                     start();
                     break;
                 default:

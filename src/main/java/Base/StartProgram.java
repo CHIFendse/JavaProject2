@@ -20,10 +20,10 @@ public class StartProgram {
                     task_n2.Task_n2.start();
                     break;
                 case 3:
-                    //task3
+                    task_n3.Task_n3.start();
                     break;
                 case 4:
-                    //task4
+                    task_n4.Task_n4.start();
                     break;
                 case 5:
                     System.out.println("Вы вышли из системы.");
