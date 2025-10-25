@@ -11,7 +11,7 @@ public class PostgreSQL4 {
     public static void createTable1() {
         Scanner scanner = new Scanner(System.in);
         try {
-            con = DriverManager.getConnection(postgreSQLURL, "CHIFendse", "CHIFendse");
+            con = DriverManager.getConnection(postgreSQLURL, "postgres", "geka");
             System.out.println("--- СОЗДАНИЕ НОВОЙ ТАБЛИЦЫ ---");
             System.out.print("Введите имя таблицы: ");
             String tableName = scanner.nextLine();
@@ -34,7 +34,7 @@ public class PostgreSQL4 {
         Object table = scanner.nextLine();
 
         try {
-            con = DriverManager.getConnection(postgreSQLURL, "CHIFendse", "CHIFendse");
+            con = DriverManager.getConnection(postgreSQLURL, "postgres", "geka");
             String tab1 = "INSERT INTO " + table + " (Name, Age, Salary) VALUES (?, ?, ?)";
             PreparedStatement stmt1 = con.prepareStatement(tab1);
             stmt1.setString(1, data1);

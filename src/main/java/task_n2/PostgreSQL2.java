@@ -11,7 +11,7 @@ public class PostgreSQL2 {
     public static void createTable1() {
         try {
             Scanner scanner = new Scanner(System.in);
-            con = DriverManager.getConnection(postgreSQLURL, "CHIFendse", "CHIFendse");
+            con = DriverManager.getConnection(postgreSQLURL, "postgres", "geka");
             System.out.println("--- СОЗДАНИЕ НОВОЙ ТАБЛИЦЫ ---");
             System.out.print("Введите имя таблицы: ");
             String tableName = scanner.nextLine();
@@ -33,7 +33,7 @@ public class PostgreSQL2 {
         Object table = scanner.nextLine();
 
         try {
-            con = DriverManager.getConnection(postgreSQLURL, "CHIFendse", "CHIFendse");
+            con = DriverManager.getConnection(postgreSQLURL, "postgres", "geka");
             String tab1 = "INSERT INTO " + table + " (matrix1, matrix2) VALUES (?, ?)";
             PreparedStatement stmt1 = con.prepareStatement(tab1);
             stmt1.setString(1, data1);
@@ -52,7 +52,7 @@ public class PostgreSQL2 {
         System.out.print("Введите имя таблицы для записи: ");
         Object table = scanner.nextLine();
         try {
-            con = DriverManager.getConnection(postgreSQLURL, "CHIFendse", "CHIFendse");
+            con = DriverManager.getConnection(postgreSQLURL, "postgres", "geka");
             PreparedStatement stmt1 = con.prepareStatement("UPDATE " + table + " SET Result = ? WHERE matrix1 = ? AND matrix2 = ?");
             stmt1.setString(1, data3);
             stmt1.setString(2, data1);
